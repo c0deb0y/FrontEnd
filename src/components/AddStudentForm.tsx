@@ -37,6 +37,7 @@ export default function AddStudentForm({ onCancel }: AddStudentFormProps) {
         life: 6000,
       })
     } finally {
+      await new Promise<void>((resolve) => window.setTimeout(resolve, 5000))
       submitting.current = false
       setIsSubmitting(false)
     }
