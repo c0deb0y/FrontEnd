@@ -1,48 +1,48 @@
 import { useState } from 'react'
-import { Button } from 'primereact/button'
-import { ButtonGroup } from 'primereact/buttongroup'
 import { Card } from 'primereact/card'
+import { Menu } from 'primereact/menu'
+import AddStudentDialog from './components/AddStudentDialog'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(10)
+  const [showAddStudent, setShowAddStudent] = useState(false)
 
   return (
-    <main className="counter-page">
-      <Card className="counter-card">
-        <h1>Counter</h1>
-        <p>One click, one more.</p>
-        <output className="counter-value" aria-live="polite" aria-label="Current count">
-          {count}
-        </output>
-        <ButtonGroup
-          unstyled
-          pt={{
-            root: {
-              'aria-label': 'Counter controls',
-              style: {
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '1rem',
+    <div className="app-shell">
+      <aside className="app-sidebar">
+        <div className="app-brand">
+          <i className="pi pi-graduation-cap" aria-hidden="true" />
+          <span>Student Services</span>
+        </div>
+        <nav aria-label="Student menu">
+          <Menu
+            className="sidebar-menu"
+            model={[
+              {
+                label: 'Add Student',
+                icon: 'pi pi-user-plus',
+                command: () => setShowAddStudent(true),
               },
-            },
-          }}
-        >
-          <Button
-            icon="pi pi-plus"
-            rounded
-            aria-label="Increment counter"
-            onClick={() => setCount((current) => current + 1)}
+            ]}
           />
-          <Button
-            icon="pi pi-minus"
-            rounded
-            aria-label="Decrement counter"
-            onClick={() => setCount((current) => current - 1)}
-          />
-        </ButtonGroup>
-      </Card>
-    </main>
+        </nav>
+      </aside>
+      <main className="landing-page">
+        <header className="page-header">
+          <p className="page-eyebrow">Student administration</p>
+          <h1>Welcome</h1>
+          <p>Manage student information from one place.</p>
+        </header>
+        <Card className="welcome-card">
+          <div className="welcome-icon">
+            <i className="pi pi-users" aria-hidden="true" />
+          </div>
+          <h2>Start with a student</h2>
+          <p>Select <strong>Add Student</strong> from the sidebar to enter student details.</p>
+        </Card>
+      </main>
+      {showAddStudent && <AddStudentDialog onClose={() => setShowAddStudent(false)} />}
+    </div>
   )
 }
 

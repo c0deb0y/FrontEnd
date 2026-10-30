@@ -1,35 +1,110 @@
-.counter-page {
-  min-height: 100svh;
+.app-shell {
   display: grid;
-  place-items: center;
-  padding: 1.5rem;
+  grid-template-columns: 16rem minmax(0, 1fr);
+  min-height: 100svh;
 }
 
-.counter-card {
-  width: min(100%, 24rem);
-  text-align: center;
-  border: 1px solid #e2e8f0;
+.app-sidebar {
+  padding: 2rem 1rem;
+  background: #fff;
+  border-right: 1px solid #e2e8f0;
 }
 
-.counter-card h1 {
-  margin: 0;
-  font-size: 1.75rem;
-}
-
-.counter-card p {
-  color: #64748b;
-}
-
-.counter-value {
-  display: block;
-  margin: 2rem 0;
-  font-size: 5rem;
+.app-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 0.75rem;
+  margin-bottom: 2.5rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
 }
 
-.counter-card .p-button {
-  width: 3.5rem;
-  height: 3.5rem;
+.app-brand .pi {
+  color: #4f46e5;
+  font-size: 1.5rem;
+}
+
+.sidebar-menu.p-menu {
+  width: 100%;
+  border: 0;
+  padding: 0;
+}
+
+.sidebar-menu .p-menuitem-link {
+  border-radius: 0.5rem;
+}
+
+.landing-page {
+  padding: clamp(1.5rem, 5vw, 4rem);
+}
+
+.page-header,
+.welcome-card {
+  max-width: 52rem;
+}
+
+.page-eyebrow {
+  color: #4f46e5;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.page-header h1 {
+  margin: 0.75rem 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.04em;
+}
+
+.page-header > p:last-child,
+.welcome-card p {
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.welcome-card {
+  margin-top: 2.5rem;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 6px #0f172a05;
+}
+
+.welcome-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.75rem;
+  background: #eef2ff;
+  color: #4f46e5;
+}
+
+.welcome-icon .pi {
+  font-size: 1.4rem;
+}
+
+.welcome-card h2 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1.3rem;
+}
+
+.welcome-card p {
+  margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .app-sidebar {
+    padding: 1.25rem 1rem;
+    border-right: 0;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .app-brand {
+    margin-bottom: 1rem;
+  }
 }
