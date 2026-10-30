@@ -1,11 +1,11 @@
-import { useState } from 'react'
-import { Card } from 'primereact/card'
 import { Menu } from 'primereact/menu'
-import AddStudentDialog from './components/AddStudentDialog'
+import { BrowserRouter, Navigate, Route, Routes, useNavigate } from 'react-router-dom'
+import AddStudentPage from './pages/AddStudentPage'
+import LandingPage from './pages/LandingPage'
 import './App.css'
 
-function App() {
-  const [showAddStudent, setShowAddStudent] = useState(false)
+function AppLayout() {
+  const navigate = useNavigate()
 
   return (
     <div className="app-shell">
@@ -21,29 +21,27 @@ function App() {
               {
                 label: 'Add Student',
                 icon: 'pi pi-user-plus',
-                command: () => setShowAddStudent(true),
+                command: () => navigate('/students/new'),
               },
             ]}
           />
         </nav>
       </aside>
-      <main className="landing-page">
-        <header className="page-header">
-          <p className="page-eyebrow">Student administration</p>
-          <h1>Welcome</h1>
-          <p>Manage student information from one place.</p>
-        </header>
-        <Card className="welcome-card">
-          <div className="welcome-icon">
-            <i className="pi pi-users" aria-hidden="true" />
-          </div>
-          <h2>Start with a student</h2>
-          <p>Select <strong>Add Student</strong> from the sidebar to enter student details.</p>
-        </Card>
+      <main className="app-content">
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/students/new" element={<AddStudentPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </main>
-      {showAddStudent && <AddStudentDialog onClose={() => setShowAddStudent(false)} />}
     </div>
   )
 }
 
-export default App
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppLayout />
+    </BrowserRouter>
+  )
+}
