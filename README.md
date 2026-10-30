@@ -16,7 +16,6 @@ Open the local URL printed by Vite.
 ## Checks
 
 ```sh
-npm run test
 npm run typecheck
 npm run lint
 npm run build
@@ -26,4 +25,4 @@ To preview the production build, run `npm run preview` after building.
 
 The production build runs strict TypeScript checking before bundling.
 
-The API must allow cross-origin requests from the frontend origin, including the JSON POST preflight. Tests mock the API and do not create real students. Use Node.js 24 or newer to run the tests.
+The API must allow cross-origin requests from the frontend origin, including the JSON POST preflight.
