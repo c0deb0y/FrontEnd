@@ -1,6 +1,8 @@
-# Counter
+# Student Services
 
-A single-page React app written in TypeScript and built with Vite and PrimeReact 10. The counter starts at 0 and increments by one whenever the plus button is pressed. Refreshing the page resets it to 0.
+A React app written in TypeScript and built with Vite and PrimeReact 10.
+
+The landing page has a sidebar with one menu item, **Add Student**. Selecting it opens a form with first name, last name, department, and a date-of-birth calendar picker. **OK** has no action. **Cancel** closes the form and discards the entered values; reopening starts with a blank form. Student details are not saved or sent anywhere.
 
 ## Run locally
 
