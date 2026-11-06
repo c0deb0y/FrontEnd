@@ -63,3 +63,16 @@
   white-space: normal;
   overflow-wrap: anywhere;
 }
+
+.student-courses-panel {
+  max-width: calc(100vw - 2rem);
+}
+
+.student-courses-panel .p-multiselect-item {
+  white-space: normal;
+}
+
+.student-courses-panel .p-multiselect-item > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

@@ -122,6 +122,7 @@ export default function AddStudentForm({ onCancel }: AddStudentFormProps) {
           <label htmlFor="courses">Courses</label>
           <MultiSelect
             inputId="courses"
+            panelClassName="student-courses-panel"
             name="courseIds"
             value={courseIds}
             options={courses}
