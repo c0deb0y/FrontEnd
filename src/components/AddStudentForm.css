@@ -33,3 +33,33 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.student-field .p-multiselect {
+  width: 100%;
+  min-width: 0;
+}
+
+.student-field .p-multiselect-label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.student-courses-error {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  color: var(--red-600, #dc2626);
+}
+
+.student-field .p-multiselect-token {
+  max-width: 100%;
+  margin-right: 0;
+}
+
+.student-field .p-multiselect-token-label {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
