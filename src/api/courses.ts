@@ -1,4 +1,4 @@
-import { API_BASE_URL } from './config'
+import { apiRequest } from './client'
 
 export interface Course {
   id: string
@@ -6,7 +6,7 @@ export interface Course {
 }
 
 export async function getCourses(signal?: AbortSignal): Promise<Course[]> {
-  const response = await fetch(`${API_BASE_URL}/courses`, { signal })
+  const response = await apiRequest('/courses', { signal })
 
   if (!response.ok) {
     throw new Error(`Could not load courses (HTTP ${response.status}). Please try again.`)

@@ -1,3 +1,6 @@
+import { Button } from 'primereact/button'
+import { setSession, useSession } from './auth/session'
+import LoginPage from './pages/LoginPage'
 import { Menu } from 'primereact/menu'
 import { BrowserRouter, Navigate, Route, Routes, useNavigate } from 'react-router-dom'
 import AddStudentPage from './pages/AddStudentPage'
@@ -6,6 +9,8 @@ import './App.css'
 
 function AppLayout() {
   const navigate = useNavigate()
+  const session = useSession()
+  if (!session) return <LoginPage />
 
   return (
     <div className="app-shell">
@@ -26,6 +31,13 @@ function AppLayout() {
             ]}
           />
         </nav>
+        <div className="session-details">
+          <p>{session.username} <span>({session.role})</span></p>
+          <Button label="Sign out" icon="pi pi-sign-out" text onClick={() => {
+            setSession(null)
+            navigate('/', { replace: true })
+          }} />
+        </div>
       </aside>
       <main className="app-content">
         <Routes>

@@ -2,6 +2,7 @@ import type { Page } from '@playwright/test'
 import { test, expect } from './support/fixtures'
 import { apiBaseURL } from './support/settings'
 import type { Course } from '../src/api/courses'
+import { signIn } from './support/auth'
 
 type StudentResponse = {
   id: string
@@ -12,8 +13,10 @@ type StudentResponse = {
   courses: Course[]
 }
 
+test.beforeEach(async ({ page }) => { await signIn(page) })
+
 async function openForm(page: Page) {
-  await page.goto('/students/new')
+  await page.getByRole('link', { name: 'Add Student', exact: true }).click()
   await expect(page.getByRole('combobox', { name: 'Courses', exact: true })).toBeEnabled()
 }
 
@@ -35,7 +38,6 @@ async function selectCourses(page: Page, courses: Course[]) {
 }
 
 test('opens the student form from the menu and cancels back to the welcome page', async ({ page }) => {
-  await page.goto('/')
   await expect(page.getByRole('heading', { name: 'Welcome', exact: true })).toBeVisible()
   await page.getByRole('link', { name: 'Add Student', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Add Student', exact: true })).toBeVisible()
@@ -80,6 +82,7 @@ test('submits selected course IDs and a date-only birth date and persists the st
   })
   const student = await response.json() as StudentResponse
   expect(student.id).toMatch(/^[0-9a-f-]{36}$/)
+  expect(response.request().headers().authorization).toMatch(/^Bearer /)
   const savedResponse = await request.get(`${apiBaseURL}/students/${student.id}`)
   expect(savedResponse.ok()).toBeTruthy()
   const saved = await savedResponse.json() as StudentResponse
@@ -118,7 +121,6 @@ test('shows the real backend validation error and lets the user retry', async ({
 })
 
 test('recovers course loading after the browser goes offline', async ({ page, context, testData }) => {
-  await page.goto('/')
   await context.setOffline(true)
   await page.getByRole('link', { name: 'Add Student', exact: true }).click()
   await expect(page.getByRole('button', { name: 'Retry', exact: true })).toBeVisible()
