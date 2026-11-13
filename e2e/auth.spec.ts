@@ -35,11 +35,20 @@ test('a 401 response returns to sign in', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Sign in', exact: true })).toBeVisible()
 })
 
-test('plain users can sign in and access student services', async ({ page }) => {
+test('plain users can read courses but cannot create students', async ({ page }) => {
   await signIn(page, 'user', 'UserTest!2026')
   const response = page.waitForResponse(`${apiBaseURL}/courses`)
   await page.getByRole('link', { name: 'Add Student', exact: true }).click()
   expect((await response).status()).toBe(200)
   await expect(page.getByRole('combobox', { name: 'Courses', exact: true })).toBeEnabled()
+  await page.getByLabel('First name', { exact: true }).fill('ReadOnly')
+  await page.getByLabel('Last name', { exact: true }).fill('User')
+  await page.getByLabel('Department', { exact: true }).fill('Computing')
+  await page.getByLabel('Date of birth', { exact: true }).fill('10/12/2000')
+  await page.getByLabel('Date of birth', { exact: true }).press('Tab')
+  const creation = page.waitForResponse(response => response.url() === `${apiBaseURL}/students` && response.request().method() === 'POST')
+  await page.getByRole('button', { name: 'OK', exact: true }).click()
+  expect((await creation).status()).toBe(403)
+  await expect(page.getByText('Failed to add student', { exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Sign out', exact: true })).toBeVisible()
 })
