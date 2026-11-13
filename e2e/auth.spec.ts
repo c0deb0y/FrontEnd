@@ -35,10 +35,11 @@ test('a 401 response returns to sign in', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Sign in', exact: true })).toBeVisible()
 })
 
-test('plain users can sign in but cannot access admin endpoints', async ({ page }) => {
+test('plain users can sign in and access student services', async ({ page }) => {
   await signIn(page, 'user', 'UserTest!2026')
   const response = page.waitForResponse(`${apiBaseURL}/courses`)
   await page.getByRole('link', { name: 'Add Student', exact: true }).click()
-  expect((await response).status()).toBe(403)
+  expect((await response).status()).toBe(200)
+  await expect(page.getByRole('combobox', { name: 'Courses', exact: true })).toBeEnabled()
   await expect(page.getByRole('button', { name: 'Sign out', exact: true })).toBeVisible()
 })

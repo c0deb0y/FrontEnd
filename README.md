@@ -5,7 +5,7 @@ A React app written in TypeScript and built with Vite and PrimeReact 10.
 The app first shows a username/password sign-in screen. It posts credentials to `/api/v1/auth/login`
 and keeps the returned JWT only in memory. Every subsequent API call adds `Authorization: Bearer <token>`.
 Reloading, signing out, token expiration, or a 401 response clears the session and shows sign-in again.
-The backend requires the `admin` role for student/course endpoints; the plain `user` account can sign in but receives 403 there.
+The backend allows both the `admin` and `user` roles for student/course endpoints.
 
 Use `admin` / `AdminTest!2026` or `user` / `UserTest!2026` after running the backend's development seed command
 (see `../BE/README.md`). Passwords are test credentials only.
